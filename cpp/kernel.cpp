@@ -579,12 +579,14 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
     Screen::SysSpeaker(1000); // i tried this on virtualbox but i don't heard anything
     for(volatile int i = 0; i <= 2000000; i++); 
     Screen::SysSpeakerStop();
-    print.PCI_BUS();
+    //print.PCI_BUS();
     print.send_packet(spend_text, sizeof(spend_text));
     
     constexpr unsigned char cmd_storage[] = {"storage"};
     constexpr unsigned char cmd_clear[] = {"clear"};
     constexpr unsigned char cmd_help[] = {"help"};
+    constexpr unsigned char cmd_pcibus[] = {"pcibus"};
+    constexpr unsigned char cmd_sendpack[] = {"sendpack"};
     char cmd_buffer[32];
     int buffer_index = 0;
 
@@ -595,7 +597,19 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
             if (text == '\n') {
                 print << "\n";
                cmd_buffer[buffer_index] = '\0';
-
+        if(buffer_index == 7){
+            bool is_pcibus = true;
+            for(int i = 0; i < 7;i++){
+                if(cmd_buffer[i] != cmd_pcibus[i]){
+                    is_pcibus = false;
+                    break;
+                }
+            }
+            if(is_pcibus){
+                print.PCI_BUS();
+            }
+        }
+        
         if (buffer_index == 7) {
             bool is_storage = true;
             for (int i = 0; i < 7; i++) {
