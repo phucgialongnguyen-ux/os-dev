@@ -556,7 +556,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
             print << "Bootable: ";
             print << "Storage: " << all_storange << " MB\n";
 
-            if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; else print << "Nope boot indicator not 0x80 :(\n";
+            if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; else print << "Nope boot indicator not 0x80, sorry :(\n";
         } else {
             print.Color(0x0C);
             print << "No Partition Found on Entry 1!\n";
