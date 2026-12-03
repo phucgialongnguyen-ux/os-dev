@@ -619,7 +619,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
                 }
             }
             if (is_storage) {
-                print << "Storage Info: " << all_storange << " MB\n";
+                print << "Storage Info: " << all_storange << " KB\n";
             }
         }
 
