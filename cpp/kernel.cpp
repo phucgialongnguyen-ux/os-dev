@@ -554,7 +554,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
         if (entry1->partition_type != 0) {
             print << "Partition 1 Found!\n";
             print << "Bootable: ";
-            print << "Storage: " << all_storange << " MB\n";
+            print << "Storage: " << all_storange << " KB\n";
 
             if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; 
             else{
