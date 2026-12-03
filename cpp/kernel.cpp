@@ -556,7 +556,13 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
             print << "Bootable: ";
             print << "Storage: " << all_storange << " MB\n";
 
-            if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; else print << "Nope boot indicator not 0x80, sorry :(\n";
+            if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; 
+            else{
+                 print << "Nope boot indicator not 0x80, sorry :(\n";
+                 while(1){
+                    asm volatile ("cli;hlt");
+                 }
+            }
         } else {
             print.Color(0x0C);
             print << "No Partition Found on Entry 1!\n";
@@ -566,7 +572,9 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
             print << "Magic Byte 1: " << (unsigned int)buffer[510] << "\n";
             print << "Magic Byte 2: " << (unsigned int)buffer[511] << "\n";
             print.RestoreColor();
-            return;
+            while(1){
+                asm volatile("cli;hlt");
+            }
         }
     }
     constexpr unsigned char spend_text[64] = {
