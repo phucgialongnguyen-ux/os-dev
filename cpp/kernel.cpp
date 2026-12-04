@@ -30,7 +30,6 @@ static_assert(sizeof(Transmit_Descriptor) == 16, "This shit struct size must be 
 static_assert(sizeof(Receive_Descriptor) == 16, "This shit struct size must be 16 bytes");
 class Screen{
     private:
-        char color_buffer[10000];
         volatile char* vga_display  = (volatile char*)0xB8000; 
         static inline int curr_pos = 0;
         static inline int curr_pos_limit = 0;
@@ -176,81 +175,46 @@ class Screen{
             0, '|', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '<', '>', '?', 0,
             '*', 0, ' '
         };
-        inline void sync() {
-            int max_cells = 2000; // i just copy and paste thí from somewhere
-            for (int cell = 0; cell < max_cells; cell++) {
-                vga_display[cell * 2 + 1] = color_buffer[cell];
-            }
-        }
-        
-        inline void ScrollUpOneLine() {
-            for (int i = 0; i < 3840; i += 2) {
-                vga_display[i] = vga_display[i + 160];
-                vga_display[i + 1] = vga_display[i + 161];
-            }
-            for (int i = 3840; i < 4000; i += 2) {
-                vga_display[i] = ' ';
-                vga_display[i + 1] = 0x07;
-            }
 
-            for (int i = 0; i < 9920; i++) {
-                color_buffer[i] = color_buffer[i + 80];
-            }
-            for (int i = 9920; i < 10000; i++) {
-                color_buffer[i] = 0x07;
-            }
-            sync();
-            curr_pos -= 160;
-            if (curr_pos_limit >= 160) {
-                curr_pos_limit -= 160;
-            } else {
-                curr_pos_limit = 0;
-            }
-        }
-
-        inline Screen& operator<<(const char* text) {
-    for (int i = 0; text[i] != '\0'; i++) {
-        if (text[i] == '\n') {
-            curr_pos = (curr_pos / 160 + 1) * 160;
-            while (curr_pos >= 4000) {
-                ScrollUpOneLine();
-            }
-            continue;
-        }
-
-        if (text[i] == '\b') {
-            if (curr_pos > curr_pos_limit && curr_pos >= 2) {
-                curr_pos -= 2;
-                vga_display[curr_pos] = ' ';
-                vga_display[curr_pos + 1] = 0x07;
-                int cell = curr_pos / 2;
-                if (cell >= 0 && cell < 10000) {
-                    color_buffer[cell] = 0x07;
+        inline Screen& operator<<(const char* text){
+            for(int i = 0 ; text[i] != '\0'; i++){
+                if(text[i] == '\n' ){
+                    curr_pos = (curr_pos / 160 + 1) * 160;
+                    continue;
                 }
+                if(text[i] == '\b'){
+                    if(curr_pos % 160 != 0){
+                        if(curr_pos > curr_pos_limit){
+                            curr_pos -= 2;
+                            vga_display[curr_pos] = ' ';
+                            vga_display[curr_pos + 1] = 0x07;
+                            continue;
+                        }
+                    }
+                }
+                if(curr_pos >= 4000){
+                    for(int i = 0 ; i < 3840; i+=2){
+                        vga_display[i] = vga_display[i + 160];
+                    }
+                    for(int i = 3840 ; i < 4000; i+=2){
+                        vga_display[i] = ' ';
+                        vga_display[i + 1] = 0x07;
+                    }
+                    curr_pos -= 160;
+                    if(curr_pos_limit >= 160){
+                        curr_pos_limit -= 160;
+                    }
+                    else{
+                        curr_pos_limit = 0;
+                    }
+                }
+                vga_display[curr_pos] = text[i];
+                vga_display[curr_pos + 1] = curr_color;
+                curr_pos += 2;
             }
-            continue;
-        }
-
-            while (curr_pos >= 4000) {
-                ScrollUpOneLine();
-            }
-
-            vga_display[curr_pos] = text[i];
-            vga_display[curr_pos + 1] = curr_color;
-
-            int cell = curr_pos / 2;
-            if (cell >= 0 && cell < 10000) {
-                color_buffer[cell] = curr_color;
-            }
-
-            curr_pos += 2;
-            while (curr_pos >= 4000) {
-                ScrollUpOneLine();
-            }
-        }
             UpdateCursor();
             return *this;
-    }
+        }
         inline Screen& operator<<(char text){
             char str[2] = {text, '\0'};
             *this << str;
