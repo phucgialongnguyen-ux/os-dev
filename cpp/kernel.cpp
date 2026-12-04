@@ -589,7 +589,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
     Screen::SysSpeaker(1000); // i tried this on virtualbox but i don't heard anything
     for(volatile int i = 0; i <= 2000000; i++); 
     Screen::SysSpeakerStop();
-    //print.PCI_BUS();
+    print.PCI_BUS();
     print.send_packet(spend_text, sizeof(spend_text));
     
     constexpr unsigned char cmd_storage[] = {"storage"};
