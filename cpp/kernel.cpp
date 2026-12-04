@@ -201,12 +201,6 @@ class Screen{
                         vga_display[i] = ' ';
                         vga_display[i + 1] = 0x07;
                     }
-                    for (int i = 0; i < 9920; i++) {
-                        color_buffer[i] = color_buffer[i + 80];
-                    }
-                    for (int i = 9920; i < 10000; i++) {
-                        color_buffer[i] = 0x07;
-                    }
                     curr_pos -= 160;
                     if(curr_pos_limit >= 160){
                         curr_pos_limit -= 160;
