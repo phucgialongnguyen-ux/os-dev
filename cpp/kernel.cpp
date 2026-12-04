@@ -34,7 +34,6 @@ class Screen{
         static inline int curr_pos = 0;
         static inline int curr_pos_limit = 0;
         char curr_color = 0x07;
-        char color_buffer[10000];
         volatile char* vga_graphic = (volatile char*)0xA0000;
         inline static volatile unsigned int* mmio_base = nullptr;
         static constexpr unsigned char ASCII_Control_Character_Table[] = {
@@ -434,6 +433,7 @@ class Screen{
                                 *this << "\n";
                                 Init_RX(mmio_base);
                                 Init_TX(mmio_base);
+                                *this << "Initialized successfully!\n";
                                 break;
                             }
                         }
@@ -589,8 +589,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
     Screen::SysSpeaker(1000); // i tried this on virtualbox but i don't heard anything
     for(volatile int i = 0; i <= 2000000; i++); 
     Screen::SysSpeakerStop();
-    //print.PCI_BUS();
-    //print.send_packet(spend_text, sizeof(spend_text));
+    print.send_packet(spend_text, sizeof(spend_text));
     
     constexpr unsigned char cmd_storage[] = {"storage"};
     constexpr unsigned char cmd_clear[] = {"clear"};
