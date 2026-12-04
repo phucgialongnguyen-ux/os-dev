@@ -433,7 +433,7 @@ class Screen{
                                 *this << "\n";
                                 Init_RX(mmio_base);
                                 Init_TX(mmio_base);
-                                *this << "e1000 RX Engine Initialized successfully!\n";
+                                *this << "Initialized successfully!\n";
                                 break;
                             }
                         }
@@ -609,7 +609,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
                cmd_buffer[buffer_index] = '\0';
         if(buffer_index == 7){
             bool is_pcibus = true;
-            for(int i = 0; i < 7;i++){
+            for(int i = 0; i < 6;i++){
                 if(cmd_buffer[i] != cmd_pcibus[i]){
                     is_pcibus = false;
                     break;
