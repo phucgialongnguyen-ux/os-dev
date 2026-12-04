@@ -433,7 +433,6 @@ class Screen{
                                 *this << "\n";
                                 Init_RX(mmio_base);
                                 Init_TX(mmio_base);
-                                *this << "Initialized successfully!\n";
                                 break;
                             }
                         }
