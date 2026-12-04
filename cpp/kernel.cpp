@@ -607,7 +607,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
             if (text == '\n') {
                 print << "\n";
                cmd_buffer[buffer_index] = '\0';
-        if(buffer_index == 7){
+        if(buffer_index == 6){
             bool is_pcibus = true;
             for(int i = 0; i < 6;i++){
                 if(cmd_buffer[i] != cmd_pcibus[i]){
