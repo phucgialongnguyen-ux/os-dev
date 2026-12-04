@@ -434,7 +434,6 @@ class Screen{
                                 *this << "\n";
                                 Init_RX(mmio_base);
                                 Init_TX(mmio_base);
-                                *this << "Initialized successfully!\n";
                                 break;
                             }
                         }
@@ -591,7 +590,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
     for(volatile int i = 0; i <= 2000000; i++); 
     Screen::SysSpeakerStop();
     //print.PCI_BUS();
-    print.send_packet(spend_text, sizeof(spend_text));
+    //print.send_packet(spend_text, sizeof(spend_text));
     
     constexpr unsigned char cmd_storage[] = {"storage"};
     constexpr unsigned char cmd_clear[] = {"clear"};
