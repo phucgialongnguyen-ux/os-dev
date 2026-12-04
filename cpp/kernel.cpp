@@ -34,6 +34,7 @@ class Screen{
         static inline int curr_pos = 0;
         static inline int curr_pos_limit = 0;
         char curr_color = 0x07;
+        char color_buffer[10000];
         volatile char* vga_graphic = (volatile char*)0xA0000;
         inline static volatile unsigned int* mmio_base = nullptr;
         static constexpr unsigned char ASCII_Control_Character_Table[] = {
@@ -192,13 +193,19 @@ class Screen{
                         }
                     }
                 }
-                if(curr_pos >= 10000){
-                    for(int i = 0 ; i < 9840; i+=2){
+                if(curr_pos >= 4000){
+                    for(int i = 0 ; i < 3840; i+=2){
                         vga_display[i] = vga_display[i + 160];
                     }
-                    for(int i = 9840 ; i < 10000; i+=2){
+                    for(int i = 3840 ; i < 4000; i+=2){
                         vga_display[i] = ' ';
                         vga_display[i + 1] = 0x07;
+                    }
+                    for (int i = 0; i < 9920; i++) {
+                        color_buffer[i] = color_buffer[i + 80];
+                    }
+                    for (int i = 9920; i < 10000; i++) {
+                        color_buffer[i] = 0x07;
                     }
                     curr_pos -= 160;
                     if(curr_pos_limit >= 160){
@@ -336,7 +343,7 @@ class Screen{
                 if(Scancode == 0x48){}        // LÊN, khong con len duoc :)
                 else if(Scancode == 0x50){} // XUỐNG, Khong con xuong duoc :)
                 else if(Scancode == 0x4B){ if(curr_pos > curr_pos_limit &&curr_pos >= 2) curr_pos -= 2; }         // TRÁI
-                else if(Scancode == 0x4D){ if(curr_pos + 2 < 10000) curr_pos += 2; }     // PHẢI
+                else if(Scancode == 0x4D){ if(curr_pos + 2 < 4000) curr_pos += 2; }     // PHẢI
 
                 UpdateCursor(); 
                 return 0;
@@ -589,6 +596,7 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
     Screen::SysSpeaker(1000); // i tried this on virtualbox but i don't heard anything
     for(volatile int i = 0; i <= 2000000; i++); 
     Screen::SysSpeakerStop();
+    //print.PCI_BUS();
     print.send_packet(spend_text, sizeof(spend_text));
     
     constexpr unsigned char cmd_storage[] = {"storage"};
