@@ -303,7 +303,7 @@ class Screen{
         }
 
         inline void CleanUp(int Cleaner_limit = 4000){
-            if(Cleaner_limit > 15000){
+            if(Cleaner_limit > 4000){
                 *this << "Chuong Trinh Beo Qua!";
                 return;
             }
