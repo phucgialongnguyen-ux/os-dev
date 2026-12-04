@@ -558,10 +558,12 @@ extern "C" void kernel_main(unsigned long long pci_bar_addr, int drive_type) {
 
             if (entry1->boot_indicator == 0x80) print << "Yes boot indicator = 0x80!\n"; 
             else{
-                 print << "Nope boot indicator not 0x80, sorry :(\n";
-                 while(1){
+                print.Color(0x0C);
+                print << "Nope boot indicator not 0x80, sorry :(\n";
+                print.RestoreColor();
+                while(1){
                     asm volatile ("cli;hlt");
-                 }
+                }
             }
         } else {
             print.Color(0x0C);
